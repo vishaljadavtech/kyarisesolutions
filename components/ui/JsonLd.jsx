@@ -1,0 +1,11 @@
+// Server-rendered JSON-LD block. Accepts one schema object or an array of them.
+export default function JsonLd({ data }) {
+  const items = Array.isArray(data) ? data : [data];
+  return items.map((item, index) => (
+    <script
+      key={index}
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(item).replace(/</g, "\\u003c") }}
+    />
+  ));
+}
