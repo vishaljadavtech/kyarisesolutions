@@ -6,8 +6,9 @@ import { getLenis } from "@/lib/scroll";
 import { nav, site } from "@/data/site";
 import TransitionLink from "@/components/ui/TransitionLink";
 
-// Full-screen navigation for small screens. It opens with a clip reveal and
-// staggers its links in. Escape closes it and focus returns to the toggle.
+// Full-screen navigation for small screens. The panel opens and closes with a
+// CSS clip transition (see .mobile-menu in globals.css); the links stagger in
+// with GSAP. Escape closes it and focus returns to the toggle.
 export default function MobileMenu({ open, onClose }) {
   const menu = useRef(null);
   const items = useRef([]);
@@ -16,35 +17,25 @@ export default function MobileMenu({ open, onClose }) {
   useEffect(() => {
     const el = menu.current;
     if (!el) return undefined;
-    const { reduced } = getMotionPrefs();
 
     if (open) {
       hasOpened.current = true;
       getLenis()?.stop();
-      gsap.set(el, { visibility: "visible" });
-      if (reduced) {
-        gsap.set(el, { clipPath: "inset(0% 0 0% 0)" });
-        return undefined;
+      el.classList.add("is-open");
+      const { reduced } = getMotionPrefs();
+      if (!reduced) {
+        gsap.fromTo(
+          items.current.filter(Boolean),
+          { yPercent: 110, opacity: 0 },
+          { yPercent: 0, opacity: 1, duration: 0.7, stagger: 0.06, ease: "power3.out", delay: 0.3 }
+        );
       }
-      const tl = gsap.timeline();
-      tl.to(el, { clipPath: "inset(0% 0 0% 0)", duration: 0.8, ease: "expo.inOut" }).fromTo(
-        items.current.filter(Boolean),
-        { yPercent: 110, opacity: 0 },
-        { yPercent: 0, opacity: 1, duration: 0.7, stagger: 0.06, ease: "power3.out" },
-        "-=0.4"
-      );
-      return () => tl.kill();
+      return undefined;
     }
 
     if (!hasOpened.current) return undefined;
     getLenis()?.start();
-    const done = () => gsap.set(el, { visibility: "hidden" });
-    if (reduced) {
-      gsap.set(el, { clipPath: "inset(0% 0 100% 0)" });
-      done();
-      return undefined;
-    }
-    gsap.to(el, { clipPath: "inset(0% 0 100% 0)", duration: 0.6, ease: "expo.inOut", onComplete: done });
+    el.classList.remove("is-open");
     return undefined;
   }, [open]);
 

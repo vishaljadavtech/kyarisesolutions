@@ -7,7 +7,7 @@ import { useGsap, gsap } from "@/hooks/useGsap";
 
 // Technologies are listed only where they appear in the company's own projects
 // or service offering. Each name rises into place as its group scrolls in.
-export default function Technologies() {
+export default function Technologies({ headingLevel = "h2" } = {}) {
   const scope = useRef(null);
 
   useGsap(scope, ({ reduced, scope: root }) => {
@@ -27,7 +27,7 @@ export default function Technologies() {
   return (
     <section className="section" id="technology" aria-labelledby="tech-title" ref={scope}>
       <div className="container">
-        <SectionHeading
+        <SectionHeading level={headingLevel}
           id="tech-title"
           eyebrow="Technology and expertise"
           title="The tools we use, and where we use them."

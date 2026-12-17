@@ -10,7 +10,7 @@ import { useGsap, gsap } from "@/hooks/useGsap";
 
 // On desktop the services scroll sideways while the section is pinned.
 // On smaller screens they stack vertically.
-export default function Services() {
+export default function Services({ headingLevel = "h2" } = {}) {
   const scope = useRef(null);
   const track = useRef(null);
 
@@ -38,7 +38,7 @@ export default function Services() {
   return (
     <section className="section section--alt services" id="services" aria-labelledby="services-title" ref={scope}>
       <div className="container">
-        <SectionHeading
+        <SectionHeading level={headingLevel}
           id="services-title"
           eyebrow="What we do"
           title="Four disciplines, one partner."
@@ -72,6 +72,7 @@ export default function Services() {
               <div className="service__media">
                 {service.photo ? (
                   <Image
+                    quality={92}
                     src={service.photo.src}
                     alt={service.photo.alt}
                     width={service.photo.width}
@@ -100,7 +101,7 @@ export default function Services() {
             ))}
           </dl>
           <div>
-            <TransitionLink href="/#contact" className="link-arrow">
+            <TransitionLink href="/contact" className="link-arrow">
               Tell us what you need
               <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5">
                 <path d="M3 13 L13 3 M5 3 H13 V11" />

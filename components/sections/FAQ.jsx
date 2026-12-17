@@ -5,12 +5,12 @@ import SectionHeading from "@/components/ui/SectionHeading";
 
 // Native <details> keeps the answers in the HTML for search engines and works
 // without JavaScript. The same questions and answers feed the FAQPage schema.
-export default function FAQ() {
+export default function FAQ({ headingLevel = "h2" } = {}) {
   return (
     <section className="section" id="faq" aria-labelledby="faq-title">
       <div className="container faq">
         <div className="faq__aside">
-          <SectionHeading id="faq-title" eyebrow="Questions" title="Before we start." />
+          <SectionHeading level={headingLevel} id="faq-title" eyebrow="Questions" title="Before we start." />
           <p>
             Every project is different. If your question is not here, send a message and we will reply within a few
             hours on business days.

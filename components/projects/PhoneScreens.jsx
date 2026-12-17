@@ -21,6 +21,7 @@ export default function PhoneScreens({ screens, label }) {
         <div className="phone__screen">
           {screens.map((screen, i) => (
             <Image
+              quality={92}
               key={screen.src}
               src={screen.src}
               alt={screen.alt}

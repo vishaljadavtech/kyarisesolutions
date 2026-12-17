@@ -15,6 +15,7 @@ export default function Navbar() {
   const [hidden, setHidden] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const active = useActiveSection(["about", "services", "projects", "process", "faq", "contact"], pathname === "/");
+  const currentKey = pathname === "/" ? active : pathname.slice(1);
 
   useEffect(() => {
     let lastY = window.scrollY;
@@ -66,12 +67,12 @@ export default function Navbar() {
         <nav aria-label="Primary" className="primary-nav">
           <ul>
             {nav.map((item) => {
-              const id = item.href.split("#")[1];
+              const id = item.href.slice(1);
               return (
                 <li key={item.href}>
                   <TransitionLink
                     href={item.href}
-                    aria-current={active === id ? "true" : undefined}
+                    aria-current={currentKey === id ? "true" : undefined}
                   >
                     {item.label}
                   </TransitionLink>
@@ -84,7 +85,7 @@ export default function Navbar() {
         <div className="header-actions">
           <ThemeToggle />
           <Magnetic>
-            <TransitionLink href="/#contact" className="btn btn--accent">
+            <TransitionLink href="/contact" className="btn btn--accent">
               Let&rsquo;s talk
             </TransitionLink>
           </Magnetic>

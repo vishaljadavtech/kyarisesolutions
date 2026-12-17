@@ -7,7 +7,7 @@ import { useGsap, gsap, ScrollTrigger } from "@/hooks/useGsap";
 
 // Scroll-driven storytelling. On large screens the section pins and the active
 // stage follows scroll progress. Elsewhere each stage lights up as it enters view.
-export default function Process() {
+export default function Process({ headingLevel = "h2" } = {}) {
   const scope = useRef(null);
   const steps = useRef([]);
   const drawing = useRef(null);
@@ -74,7 +74,7 @@ export default function Process() {
       <div className="container process__pin">
         <div className="process__stage">
           <div>
-            <SectionHeading
+            <SectionHeading level={headingLevel}
               id="process-title"
               eyebrow="How we work"
               title="From first idea to a product that keeps improving."

@@ -38,7 +38,7 @@ export default function Footer() {
             <ul>
               {services.map((service) => (
                 <li key={service.id}>
-                  <TransitionLink href="/#services">{service.title}</TransitionLink>
+                  <TransitionLink href="/services">{service.title}</TransitionLink>
                 </li>
               ))}
             </ul>

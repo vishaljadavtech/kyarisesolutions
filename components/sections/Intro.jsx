@@ -24,7 +24,7 @@ const pillars = [
   },
 ];
 
-export default function Intro() {
+export default function Intro({ headingLevel = "h2" } = {}) {
   const scope = useRef(null);
 
   useGsap(scope, ({ reduced, desktop, scope: root }) => {
@@ -51,24 +51,13 @@ export default function Intro() {
       scrollTrigger: { trigger: root.querySelector(".intro__pillars"), start: "top 82%", once: true },
     });
 
-    if (desktop) {
-      gsap.fromTo(
-        root.querySelector("[data-photo]"),
-        { yPercent: -7 },
-        {
-          yPercent: 7,
-          ease: "none",
-          scrollTrigger: { trigger: root, start: "top bottom", end: "bottom top", scrub: 0.8 },
-        }
-      );
-    }
   });
 
   return (
     <section className="section section--rule" id="about" aria-labelledby="about-title" ref={scope}>
       <div className="container intro">
         <div className="intro__copy">
-          <SectionHeading
+          <SectionHeading level={headingLevel}
             id="about-title"
             eyebrow="About Kyarise"
             title="Small enough to care. Capable enough to build big."
@@ -89,6 +78,7 @@ export default function Intro() {
           <div className="intro__frame">
             <div className="intro__photo" data-photo>
               <Image
+                quality={92}
                 src="/images/external/code-monitor.jpg"
                 alt="Source code on a computer monitor"
                 fill

@@ -27,19 +27,6 @@ export default function FeaturedProject({ project, index, flip = false }) {
         scrollTrigger: { trigger: scope, start: "top 75%", once: true },
       }
     );
-    const drift = scope.querySelectorAll("[data-drift]");
-    if (desktop) {
-      gsap.fromTo(
-        drift,
-        { yPercent: -6, scale: 1.1 },
-        {
-          yPercent: 6,
-          scale: 1.1,
-          ease: "none",
-          scrollTrigger: { trigger: scope, start: "top bottom", end: "bottom top", scrub: 0.8 },
-        }
-      );
-    }
   }, []);
 
   const { visual, photo } = project;
@@ -90,6 +77,7 @@ export default function FeaturedProject({ project, index, flip = false }) {
             </div>
             <div className="browser__screen">
               <Image
+                quality={92}
                 data-drift
                 src={visual.image}
                 alt={visual.alt}
@@ -107,6 +95,7 @@ export default function FeaturedProject({ project, index, flip = false }) {
             {photo ? (
               <figure className="feature__photo" data-frame>
                 <Image
+                  quality={92}
                   data-drift
                   src={photo.src}
                   alt={photo.alt}
@@ -128,6 +117,7 @@ export default function FeaturedProject({ project, index, flip = false }) {
             {visual.images.map((item, i) => (
               <figure key={item.src} className={`photo-grid__item photo-grid__item--${i}`}>
                 <Image
+                  quality={92}
                   data-drift
                   src={item.src}
                   alt={item.alt}
@@ -139,7 +129,8 @@ export default function FeaturedProject({ project, index, flip = false }) {
               </figure>
             ))}
             <div className="photo-grid__logo">
-              <Image src={project.logo.src} alt={project.logo.alt} width={460} height={460} sizes="200px" style={{ width: "100%", height: "auto" }} />
+              <Image
+  quality={92} src={project.logo.src} alt={project.logo.alt} width={460} height={460} sizes="200px" style={{ width: "100%", height: "auto" }} />
             </div>
           </div>
         ) : null}

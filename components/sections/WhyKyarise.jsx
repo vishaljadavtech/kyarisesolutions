@@ -6,7 +6,8 @@ import { useGsap, gsap } from "@/hooks/useGsap";
 import { useSplitReveal } from "@/components/ui/SplitLines";
 
 // Dark, full-bleed block so this section reads differently from the rest of the page.
-export default function WhyKyarise() {
+export default function WhyKyarise({ headingLevel = "h2" } = {}) {
+  const Heading = headingLevel;
   const scope = useRef(null);
   useSplitReveal(scope, { selector: "[data-split]" });
 
@@ -28,9 +29,9 @@ export default function WhyKyarise() {
         <div className="why__head">
           <div>
             <p className="eyebrow">Why Kyarise</p>
-            <h2 id="why-title" data-split>
+            <Heading id="why-title" data-split>
               Why clients choose a direct partner.
-            </h2>
+            </Heading>
           </div>
           <p className="why__lead">
             You get the attention of a small team without the overhead of an agency: one point of contact, clear

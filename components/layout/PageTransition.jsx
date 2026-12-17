@@ -2,12 +2,14 @@
 
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
-import { gsap, getMotionPrefs, ScrollTrigger } from "@/hooks/useGsap";
+import { getMotionPrefs, ScrollTrigger } from "@/hooks/useGsap";
 import { scrollToId } from "@/lib/scroll";
 import { TRANSITION_EVENT } from "@/components/ui/TransitionLink";
 
 // A full-screen curtain that covers the page when a visitor follows an internal
 // link, then uncovers the new page. Skipped entirely for reduced motion.
+const CURTAIN_MS = 550;
+
 export default function PageTransition() {
   const pathname = usePathname();
   const curtain = useRef(null);
@@ -26,15 +28,11 @@ export default function PageTransition() {
       }
       busy.current = true;
       reveal.current = true;
-      gsap.timeline({
-        onComplete: () => {
-          navigate();
-        },
-      }).fromTo(
-        curtain.current,
-        { scaleY: 0, transformOrigin: "bottom" },
-        { scaleY: 1, duration: 0.55, ease: "expo.inOut" }
-      );
+      // CSS transition, not a GSAP tween: the curtain's computed transform
+      // did not interpolate reliably, so the route change never ran.
+      curtain.current.style.transformOrigin = "bottom";
+      curtain.current.classList.add("is-covering");
+      window.setTimeout(navigate, CURTAIN_MS);
     };
 
     window.addEventListener(TRANSITION_EVENT, onOut);
@@ -50,14 +48,9 @@ export default function PageTransition() {
     busy.current = false;
     const { reduced } = getMotionPrefs();
 
-    if (curtain.current && reveal.current && !reduced) {
-      gsap.to(curtain.current, {
-        scaleY: 0,
-        transformOrigin: "top",
-        duration: 0.8,
-        ease: "expo.inOut",
-        delay: 0.05,
-      });
+    if (curtain.current && reveal.current) {
+      curtain.current.style.transformOrigin = "top";
+      curtain.current.classList.remove("is-covering");
     }
     reveal.current = null;
 

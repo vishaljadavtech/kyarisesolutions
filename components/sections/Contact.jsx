@@ -4,11 +4,11 @@ import SectionHeading from "@/components/ui/SectionHeading";
 
 // Direct contact channels. There is no form: visitors reach the team by email,
 // WhatsApp or phone.
-export default function Contact() {
+export default function Contact({ headingLevel = "h2" } = {}) {
   return (
     <section className="section contact-section" id="contact" aria-labelledby="contact-title">
       <div className="container">
-        <SectionHeading id="contact-title" eyebrow="Start a project" title="Have an idea? Let's make it real." />
+        <SectionHeading level={headingLevel} id="contact-title" eyebrow="Start a project" title="Have an idea? Let's make it real." />
         <p className="lead contact-section__lead">
           Tell us what you are building, your timeline and your goals. We reply within a few hours on business days.
         </p>

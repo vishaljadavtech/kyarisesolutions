@@ -12,10 +12,9 @@ const useIsoLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : use
 const capabilities = ["Websites", "Mobile apps", "Dashboards", "UI/UX design", "Video", "Cloud", "Trading tools"];
 
 // Full-bleed cinematic opening. A stock exchange photograph sits behind the
-// headline, the image drifts on scroll, and the headline rises line by line.
+// headline, and the headline rises line by line.
 export default function Hero() {
   const section = useRef(null);
-  const photo = useRef(null);
   const lines = useRef([]);
   const reveal = useRef([]);
 
@@ -26,7 +25,7 @@ export default function Hero() {
   }, []);
 
   useEffect(() => {
-    const { reduced, desktop } = getMotionPrefs();
+    const { reduced } = getMotionPrefs();
     let handleIntro = null;
 
     const ctx = gsap.context(() => {
@@ -46,17 +45,6 @@ export default function Hero() {
         window.addEventListener(INTRO_EVENT, handleIntro, { once: true });
       }
 
-      if (desktop && photo.current) {
-        gsap.fromTo(
-          photo.current,
-          { yPercent: -8, scale: 1.12 },
-          {
-            yPercent: 14,
-            ease: "none",
-            scrollTrigger: { trigger: section.current, start: "top top", end: "bottom top", scrub: 0.6 },
-          }
-        );
-      }
     }, section);
 
     return () => {
@@ -68,8 +56,9 @@ export default function Hero() {
   return (
     <section className="hero" ref={section} aria-labelledby="hero-title">
       <div className="hero__photo" aria-hidden="true">
-        <div className="hero__photo-inner" ref={photo}>
+        <div className="hero__photo-inner">
           <Image
+            quality={92}
             src="/images/external/hero-coding-laptop.jpg"
             alt=""
             fill
@@ -108,10 +97,10 @@ export default function Hero() {
             and purposeful innovation.
           </p>
           <div className="hero__actions">
-            <TransitionLink href="/#projects" className="btn btn--light">
+            <TransitionLink href="/projects" className="btn btn--light">
               Explore our work
             </TransitionLink>
-            <TransitionLink href="/#contact" className="btn btn--outline-light">
+            <TransitionLink href="/contact" className="btn btn--outline-light">
               Start a project
             </TransitionLink>
           </div>

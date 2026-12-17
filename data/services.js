@@ -15,7 +15,7 @@ export const services = [
       "Progressive Web Apps",
     ],
     visual: "web",
-    photo: { src: "/images/external/coder-screen.webp", alt: "A developer's code editor filled with source code", width: 1920, height: 996 },
+    photo: { src: "/images/external/coder-screen.webp", alt: "A developer's code editor filled with source code", width: 1024, height: 784 },
     tools: ["React", "Next.js", "Node.js", "PHP", "MySQL"],
   },
   {
@@ -49,7 +49,7 @@ export const services = [
       "Accessibility and responsive design",
     ],
     visual: "design",
-    photo: { src: "/images/external/ui-wireframe-form.jpg", alt: "Interface wireframes for a form, showing empty and filled states with field options", width: 1320, height: 1262 },
+    photo: { src: "/images/external/ui-wireframe-form.jpg", alt: "Interface wireframes for a form, showing empty and filled states with field options", width: 3000, height: 2000 },
     tools: ["Prototyping", "Design systems"],
   },
   {

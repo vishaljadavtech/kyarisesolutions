@@ -46,6 +46,7 @@ export default function ArchiveList({ projects }) {
             <p>{project.summary}</p>
             <div className="archive__mobile-img">
               <Image
+                quality={92}
                 src={project.image}
                 alt={`${project.name} website screenshot`}
                 width={1280}
@@ -66,6 +67,7 @@ export default function ArchiveList({ projects }) {
       >
         {projects.map((project, index) => (
           <Image
+            quality={92}
             key={project.image}
             src={project.image}
             alt=""

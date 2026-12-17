@@ -46,7 +46,7 @@ export default async function ProjectPage({ params }) {
         data={[
           breadcrumbJsonLd([
             { name: "Home", path: "/" },
-            { name: "Projects", path: "/#projects" },
+            { name: "Projects", path: "/projects" },
             { name: project.name, path: `/projects/${project.slug}` },
           ]),
           projectJsonLd(project),

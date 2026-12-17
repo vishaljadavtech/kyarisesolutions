@@ -21,7 +21,7 @@ export default function NotFound() {
         <TransitionLink href="/" className="btn">
           Back to homepage
         </TransitionLink>
-        <TransitionLink href="/#projects" className="btn btn--ghost">
+        <TransitionLink href="/projects" className="btn btn--ghost">
           See our projects
         </TransitionLink>
       </div>

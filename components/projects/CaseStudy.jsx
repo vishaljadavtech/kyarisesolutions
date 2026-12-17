@@ -26,7 +26,7 @@ export default function CaseStudy({ project }) {
               Visit {project.liveUrlLabel}
             </a>
           ) : null}
-          <TransitionLink href="/#contact" className="btn btn--ghost">
+          <TransitionLink href="/contact" className="btn btn--ghost">
             Start a similar project
           </TransitionLink>
         </div>
@@ -91,7 +91,7 @@ export default function CaseStudy({ project }) {
       <section className="container case-cta" aria-labelledby="case-cta-title">
         <h2 id="case-cta-title">Have a product in mind?</h2>
         <div>
-          <TransitionLink href="/#contact" className="btn btn--accent">
+          <TransitionLink href="/contact" className="btn btn--accent">
             Tell us about it
           </TransitionLink>
         </div>
@@ -115,6 +115,7 @@ function Visual({ project }) {
           </div>
           <div className="browser__screen">
             <Image
+              quality={92}
               src={visual.image}
               alt={visual.alt}
               width={visual.width}
@@ -138,6 +139,7 @@ function Visual({ project }) {
             {visual.screens.map((screen) => (
               <li key={screen.src}>
                 <Image
+                  quality={92}
                   src={screen.src}
                   alt={screen.alt}
                   width={540}
@@ -159,6 +161,7 @@ function Visual({ project }) {
         {visual.images.map((item, i) => (
           <figure key={item.src} className={`photo-grid__item photo-grid__item--${i}`}>
             <Image
+              quality={92}
               src={item.src}
               alt={item.alt}
               width={item.width}
@@ -169,7 +172,8 @@ function Visual({ project }) {
           </figure>
         ))}
         <div className="photo-grid__logo">
-          <Image src={project.logo.src} alt={project.logo.alt} width={460} height={460} sizes="200px" style={{ width: "100%", height: "auto" }} />
+          <Image
+  quality={92} src={project.logo.src} alt={project.logo.alt} width={460} height={460} sizes="200px" style={{ width: "100%", height: "auto" }} />
         </div>
       </div>
     </div>

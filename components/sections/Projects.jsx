@@ -3,11 +3,11 @@ import FeaturedProject from "@/components/projects/FeaturedProject";
 import ArchiveList from "@/components/projects/ArchiveList";
 import { featuredProjects, otherProjects } from "@/data/projects";
 
-export default function Projects() {
+export default function Projects({ headingLevel = "h2" } = {}) {
   return (
     <section className="section section--rule" id="projects" aria-labelledby="projects-title">
       <div className="container">
-        <SectionHeading
+        <SectionHeading level={headingLevel}
           id="projects-title"
           eyebrow="Selected projects"
           title="Work we are proud to show."
